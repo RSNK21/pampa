@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Downloaded by setup (too large or licensed per user)
+models/
+fonts/
+tessdata/
+data/alar.yml
+data/pampa_dict.sqlite.*
+
+# Your books and their outputs stay on your computer
+workspace_jobs/
+*.pdf
+!samples/*.pdf
+
+# Logs and local state
+install_log.txt
+indic_ocr_log.txt
+ollama_model.txt
+*.log

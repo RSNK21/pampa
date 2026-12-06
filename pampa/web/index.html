@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<title>ಪಂಪ · Pampa</title>
+<style>
+/* ---------- Fonts (served offline by Pampa itself) ---------- */
+@font-face { font-family: "Pampa Serif"; src: url("/fonts/NotoSerifKannada-Regular.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Pampa Tiro"; src: url("/fonts/TiroKannada-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+
+/* ---------- Material 3 tokens (seed: kumkuma vermilion) ---------- */
+:root {
+  --primary: #8F3A3F; --on-primary: #FFFFFF;
+  --primary-container: #FFDAD8; --on-primary-container: #3B0710;
+  --secondary: #775654; --on-secondary: #FFFFFF;
+  --secondary-container: #FFDAD7; --on-secondary-container: #2C1513;
+  --tertiary: #725B2E; --on-tertiary: #FFFFFF;
+  --tertiary-container: #FFDEA6; --on-tertiary-container: #271900;
+  --error: #BA1A1A; --error-container: #FFDAD6; --on-error-container: #410002;
+  --success: #2E6B3F; --success-container: #B3F1BE; --on-success-container: #00210C;
+  --surface: #FFF8F7; --surface-dim: #E8D6D5; --surface-bright: #FFF8F7;
+  --sc-lowest: #FFFFFF; --sc-low: #FFF0EF; --sc: #FBEAE9; --sc-high: #F5E4E3; --sc-highest: #EFDEDD;
+  --on-surface: #231919; --on-surface-variant: #534342;
+  --outline: #857372; --outline-variant: #D8C2C0;
+  --inverse-surface: #392E2E; --inverse-on-surface: #FFEDEB; --inverse-primary: #FFB3B1;
+  --scrim: rgba(0,0,0,.32);
+
+  /* Shape scale (M3 Expressive) */
+  --r-xs: 4px; --r-s: 8px; --r-m: 12px; --r-l: 16px; --r-li: 20px; --r-xl: 28px; --r-xli: 32px; --r-xxl: 48px; --r-full: 999px;
+
+  /* Motion (M3 Expressive springs) */
+  --spring-fast: cubic-bezier(.42, 1.67, .21, .90);
+  --spring: cubic-bezier(.38, 1.21, .22, 1.00);
+  --effects: cubic-bezier(.31, .94, .34, 1.00);
+
+  --font-ui: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", "Nirmala UI", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-kn: "Pampa Serif", "Noto Serif Kannada", "Nirmala UI", serif;
+  --font-kn-ui: "Nirmala UI", "Pampa Serif", system-ui, sans-serif;
+
+  --elev-1: 0 1px 2px rgba(35,25,25,.10), 0 1px 3px 1px rgba(35,25,25,.06);
+  --elev-2: 0 1px 2px rgba(35,25,25,.12), 0 2px 6px 2px rgba(35,25,25,.08);
+  --elev-3: 0 4px 8px 3px rgba(35,25,25,.10), 0 1px 3px rgba(35,25,25,.12);
+
+  --del-bg: #FFDAD6; --del-fg: #93000A; --ins-bg: #C2EFCB; --ins-fg: #0B5126;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #FFB3B1; --on-primary: #571D22;
+    --primary-container: #733337; --on-primary-container: #FFDAD8;
+    --secondary: #E7BDB9; --on-secondary: #442927;
+    --secondary-container: #5D3F3D; --on-secondary-container: #FFDAD7;
+    --tertiary: #E2C28C; --on-tertiary: #3F2D04;
+    --tertiary-container: #594319; --on-tertiary-container: #FFDEA6;
+    --error: #FFB4AB; --error-container: #93000A; --on-error-container: #FFDAD6;
+    --success: #98D5A3; --success-container: #135228; --on-success-container: #B3F1BE;
+    --surface: #1A1111; --surface-dim: #1A1111; --surface-bright: #423736;
+    --sc-lowest: #140C0C; --sc-low: #231919; --sc: #271D1D; --sc-high: #322827; --sc-highest: #3D3231;
+    --on-surface: #F1DEDD; --on-surface-variant: #D8C2C0;
+    --outline: #A08C8B; --outline-variant: #534342;
+    --inverse-surface: #F1DEDD; --inverse-on-surface: #392E2E; --inverse-primary: #8F3A3F;
+    --del-bg: #5C1A1A; --del-fg: #FFB4AB; --ins-bg: #133D22; --ins-fg: #A6E8B4;
+    --elev-1: 0 1px 2px rgba(0,0,0,.4), 0 1px 3px 1px rgba(0,0,0,.25);
+    --elev-2: 0 1px 2px rgba(0,0,0,.4), 0 2px 6px 2px rgba(0,0,0,.25);
+    --elev-3: 0 4px 8px 3px rgba(0,0,0,.3), 0 1px 3px rgba(0,0,0,.4);
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: var(--font-ui); color: var(--on-surface); background: var(--surface);
+  font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+img { max-width: 100%; }
+.kn { font-family: var(--font-kn); line-height: 1.75; }
+.num { font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+svg.ic { width: 24px; height: 24px; fill: currentColor; flex: none; }
+svg.ic.sm { width: 18px; height: 18px; }
+
+/* ---------- App frame ---------- */
+.app { display: grid; grid-template-columns: 96px 1fr; min-height: 100vh; }
+.rail {
+  position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; align-items: center;
+  gap: 12px; padding: 20px 0; background: var(--surface);
+}
+.brandmark {
+  width: 56px; height: 56px; display: grid; place-items: center; color: var(--on-primary-container);
+  margin-bottom: 18px; position: relative;
+}
+.brandmark svg.cookie { position: absolute; inset: 0; width: 56px; height: 56px; fill: var(--primary-container);
+  transition: transform 600ms var(--spring); }
+.brandmark:hover svg.cookie { transform: rotate(45deg); }
+.brandmark span { position: relative; font-family: var(--font-kn); font-weight: 800; font-size: 26px; line-height: 1; margin-top: 4px; }
+.rail-item {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; background: none; cursor: pointer;
+  padding: 0; color: var(--on-surface-variant); font-size: 12px; font-weight: 600; letter-spacing: .1px;
+}
+.rail-item .pill {
+  width: 56px; height: 32px; border-radius: var(--r-full); display: grid; place-items: center;
+  transition: background-color 200ms var(--effects), width 350ms var(--spring-fast);
+}
+.rail-item:hover .pill { background: color-mix(in srgb, var(--on-surface) 8%, transparent); }
+.rail-item[aria-current="page"] { color: var(--on-surface); }
+.rail-item[aria-current="page"] .pill { background: var(--secondary-container); color: var(--on-secondary-container); }
+.rail-item:focus-visible { outline: none; }
+.rail-item:focus-visible .pill { outline: 3px solid var(--primary); outline-offset: 2px; }
+.rail-fab {
+  width: 56px; height: 56px; border-radius: var(--r-l); border: 0; cursor: pointer; margin-bottom: 12px;
+  background: var(--tertiary-container); color: var(--on-tertiary-container); display: grid; place-items: center;
+  box-shadow: var(--elev-1); transition: border-radius 350ms var(--spring-fast), box-shadow 200ms var(--effects), transform 200ms var(--spring-fast);
+}
+.rail-fab:hover { box-shadow: var(--elev-3); border-radius: var(--r-xl); }
+.rail-fab:active { transform: scale(.94); border-radius: var(--r-m); }
+.rail-fab:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+
+main { min-width: 0; padding: 20px 28px 48px 8px; }
+.topbar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; min-height: 56px; }
+.topbar h1 { margin: 0; display: flex; align-items: baseline; gap: 12px; font-weight: 400; }
+.topbar h1 .kn { font-size: 36px; font-weight: 800; letter-spacing: 0; line-height: 1.2; color: var(--primary); }
+.topbar h1 .en { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--on-surface-variant); }
+.topbar .spacer { flex: 1; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  height: 32px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px 0 8px;
+  border-radius: var(--r-s); border: 1px solid var(--outline-variant); color: var(--on-surface-variant);
+  font-size: 13px; font-weight: 600; background: var(--surface); white-space: nowrap;
+}
+.chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--outline); margin: 0 2px 0 4px; }
+.chip.ok .dot { background: var(--success); }
+.chip.warn .dot { background: var(--tertiary); }
+.chip b { color: var(--on-surface); font-weight: 700; }
+
+/* ---------- Cards / surfaces ---------- */
+.card { background: var(--sc-low); border-radius: var(--r-xl); padding: 24px; }
+.card.high { background: var(--sc); }
+.card h2, .card h3 { margin: 0; }
+.title-l { font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 28px; }
+.title-m { font-size: 16px; font-weight: 700; line-height: 24px; letter-spacing: .15px; }
+.label-l { font-size: 14px; font-weight: 600; letter-spacing: .1px; }
+.label-m { font-size: 12px; font-weight: 600; letter-spacing: .5px; color: var(--on-surface-variant); }
+.body-m { font-size: 14px; color: var(--on-surface-variant); }
+.muted { color: var(--on-surface-variant); }
+
+/* ---------- Buttons (M3 Expressive: pill at rest, squarer when pressed) ---------- */
+.btn {
+  --h: 40px; --r: var(--r-full); --r-press: var(--r-m);
+  height: var(--h); padding: 0 20px; border-radius: var(--r); border: 0; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-weight: 600; font-size: 14px; letter-spacing: .1px; white-space: nowrap; text-decoration: none;
+  position: relative; isolation: isolate; overflow: hidden;
+  transition: border-radius 350ms var(--spring-fast), box-shadow 200ms var(--effects), transform 200ms var(--spring-fast), background-color 200ms var(--effects);
+}
+.btn::after { content: ""; position: absolute; inset: 0; z-index: -1; background: currentColor; opacity: 0; transition: opacity 150ms var(--effects); }
+.btn:hover::after { opacity: .08; }
+.btn:active { border-radius: var(--r-press); }
+.btn:active::after { opacity: .12; }
+.btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.btn:disabled, .btn[aria-disabled="true"] { cursor: not-allowed; opacity: .38; pointer-events: none; }
+.btn.filled { background: var(--primary); color: var(--on-primary); }
+.btn.filled:hover { box-shadow: var(--elev-1); }
+.btn.tonal { background: var(--secondary-container); color: var(--on-secondary-container); }
+.btn.tertiary { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+.btn.outlined { background: transparent; color: var(--on-surface-variant); box-shadow: inset 0 0 0 1px var(--outline-variant); }
+.btn.text { background: transparent; color: var(--primary); padding: 0 12px; }
+.btn.lg { --h: 56px; padding: 0 28px; font-size: 16px; --r-press: var(--r-l); }
+.btn.xl { --h: 72px; padding: 0 36px; font-size: 20px; font-family: var(--font-display); --r-press: var(--r-li); gap: 12px; }
+.btn.xl svg.ic { width: 28px; height: 28px; }
+.btn.sm { --h: 32px; padding: 0 14px; font-size: 13px; --r-press: var(--r-s); }
+
+.icon-btn {
+  width: 40px; height: 40px; border-radius: var(--r-full); border: 0; cursor: pointer; background: transparent;
+  color: var(--on-surface-variant); display: inline-grid; place-items: center; position: relative;
+  transition: border-radius 300ms var(--spring-fast), background-color 150ms var(--effects);
+}
+.icon-btn:hover { background: color-mix(in srgb, var(--on-surface-variant) 8%, transparent); }
+.icon-btn:active { border-radius: var(--r-m); }
+.icon-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 1px; }
+.icon-btn.tonal { background: var(--secondary-container); color: var(--on-secondary-container); }
+.icon-btn:disabled { opacity: .38; cursor: not-allowed; }
+
+/* Connected button group (segmented) */
+.seg { display: inline-flex; gap: 2px; flex-wrap: wrap; }
+.seg button {
+  height: 40px; padding: 0 16px; border: 0; cursor: pointer; font-weight: 600; font-size: 14px;
+  background: var(--sc-highest); color: var(--on-surface-variant); border-radius: var(--r-s);
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: border-radius 350ms var(--spring-fast), background-color 200ms var(--effects), color 200ms var(--effects);
+}
+.seg button:first-child { border-radius: var(--r-full) var(--r-s) var(--r-s) var(--r-full); }
+.seg button:last-child { border-radius: var(--r-s) var(--r-full) var(--r-full) var(--r-s); }
+.seg button[aria-pressed="true"] { background: var(--secondary); color: var(--on-secondary); border-radius: var(--r-full); }
+.seg button:hover:not([aria-pressed="true"]) { background: color-mix(in srgb, var(--on-surface) 10%, var(--sc-highest)); }
+.seg button:active { border-radius: var(--r-s); }
+.seg button:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; z-index: 1; }
+.seg.sm button { height: 32px; padding: 0 12px; font-size: 13px; }
+
+/* Split button */
+.split { display: inline-flex; gap: 2px; position: relative; }
+.split > .btn:first-child { border-radius: var(--r-full) var(--r-s) var(--r-s) var(--r-full); }
+.split > .btn:first-child:active { border-radius: var(--r-l) var(--r-xs) var(--r-xs) var(--r-l); }
+.split > .btn.trail { border-radius: var(--r-s) var(--r-full) var(--r-full) var(--r-s); padding: 0 12px 0 10px; }
+.split > .btn.trail[aria-expanded="true"] { border-radius: var(--r-full); }
+.split > .btn.trail svg { transition: transform 350ms var(--spring); }
+.split > .btn.trail[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+/* Menu */
+.menu {
+  position: absolute; right: 0; top: calc(100% + 6px); min-width: 320px; z-index: 30;
+  background: var(--sc); border-radius: var(--r-l); box-shadow: var(--elev-2); padding: 8px 0;
+  transform-origin: top right; transform: scale(.85) translateY(-6px); opacity: 0; pointer-events: none;
+  transition: transform 300ms var(--spring-fast), opacity 150ms var(--effects);
+}
+.menu.open { transform: none; opacity: 1; pointer-events: auto; }
+.menu a, .menu button {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 0 16px; height: 48px; border: 0; background: none;
+  color: var(--on-surface); text-decoration: none; font-size: 14px; cursor: pointer; text-align: left;
+}
+.menu a:hover, .menu button:hover { background: color-mix(in srgb, var(--on-surface) 8%, transparent); }
+.menu a:focus-visible, .menu button:focus-visible { outline: none; background: color-mix(in srgb, var(--on-surface) 12%, transparent); }
+.menu .sub { margin-left: auto; font-size: 12px; color: var(--on-surface-variant); }
+.menu hr { border: 0; border-top: 1px solid var(--outline-variant); margin: 8px 0; }
+.menu [aria-disabled="true"] { opacity: .38; pointer-events: none; }
+
+/* ---------- Fields ---------- */
+.field { position: relative; min-width: 0; }
+.field input {
+  width: 100%; height: 56px; padding: 22px 16px 6px; border-radius: var(--r-xs);
+  border: 1px solid var(--outline); background: transparent; font-size: 16px;
+  transition: border-color 150ms var(--effects), box-shadow 150ms var(--effects);
+}
+.field input.kn { font-family: var(--font-kn); line-height: normal; }
+.field label {
+  position: absolute; left: 12px; top: 6px; padding: 0 4px; font-size: 12px; font-weight: 600; color: var(--on-surface-variant);
+  pointer-events: none;
+}
+.field input:hover { border-color: var(--on-surface); }
+.field input:focus { outline: none; border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.field input:focus + label { color: var(--primary); }
+.field .hint { font-size: 12px; color: var(--on-surface-variant); padding: 4px 16px 0; }
+
+/* ---------- New-book setup ---------- */
+.setup { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.15fr); gap: 16px; }
+.drop {
+  border-radius: var(--r-xl); background: var(--sc-low); min-height: 380px; position: relative; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; padding: 32px;
+  outline: 2px dashed var(--outline-variant); outline-offset: -14px;
+  transition: background-color 200ms var(--effects), outline-color 200ms var(--effects), border-radius 450ms var(--spring);
+}
+.drop:hover { background: var(--sc); }
+.drop.over { background: var(--primary-container); outline-color: var(--primary); border-radius: var(--r-xxl); }
+.drop:focus-visible { outline: 3px solid var(--primary); outline-offset: -14px; }
+.drop .blob { width: 112px; height: 112px; position: relative; display: grid; place-items: center; color: var(--on-primary-container); }
+.drop .blob svg.shape { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--primary-container); transition: transform 700ms var(--spring); }
+.drop:hover .blob svg.shape, .drop.over .blob svg.shape { transform: rotate(60deg) scale(1.06); }
+.drop.over .blob svg.shape { fill: var(--sc-lowest); }
+.drop .blob svg.ic { position: relative; width: 44px; height: 44px; }
+.drop h2 { font-family: var(--font-display); font-size: 28px; font-weight: 700; line-height: 36px; margin: 6px 0 0; text-wrap: balance; }
+.drop .file-name { font-family: var(--font-kn); font-size: 15px; color: var(--on-surface); background: var(--sc-highest);
+  border-radius: var(--r-full); padding: 6px 16px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drop input[type=file] { display: none; }
+.form { display: flex; flex-direction: column; gap: 18px; }
+.form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.opt { display: flex; flex-direction: column; gap: 8px; }
+.form-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+
+/* ---------- Run hero ---------- */
+.hero {
+  border-radius: var(--r-xli); padding: 24px 28px; background: var(--primary-container); color: var(--on-primary-container);
+  display: grid; grid-template-columns: 1fr auto; gap: 16px 24px; align-items: center; margin-bottom: 16px;
+}
+.hero .booktitle { font-family: var(--font-kn); font-size: 30px; font-weight: 800; line-height: 1.35; margin: 0; text-wrap: balance; }
+.hero .meta { display: flex; gap: 8px 16px; flex-wrap: wrap; font-size: 14px; opacity: .9; margin-top: 4px; }
+.hero .btn.tonal { background: var(--sc-lowest); color: var(--on-surface); }
+.hero .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.hero .progress-row { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; }
+.hero .status { font-size: 14px; font-weight: 600; min-width: 0; flex: 1; }
+.hero .status .kn { line-height: 1.5; }
+.hero .count { font-family: var(--font-display); font-size: 28px; font-weight: 700; line-height: 1; }
+.hero .count small { font-size: 16px; font-weight: 600; opacity: .75; }
+.status-badge { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: var(--r-full);
+  font-size: 12px; font-weight: 700; letter-spacing: .4px; background: var(--sc-lowest); color: var(--on-surface); }
+.status-badge.running { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+.status-badge.done { background: var(--success-container); color: var(--on-success-container); }
+.status-badge.error, .status-badge.stopped { background: var(--error-container); color: var(--on-error-container); }
+
+/* Wavy progress indicator (M3 Expressive) */
+.wavy { flex: 1; height: 20px; min-width: 120px; }
+.wavy svg { width: 100%; height: 20px; display: block; overflow: visible; }
+.wavy .track { stroke: color-mix(in srgb, var(--on-primary-container) 18%, transparent); stroke-width: 4; stroke-linecap: round; fill: none; }
+.wavy .active { stroke: var(--primary); stroke-width: 4; stroke-linecap: round; fill: none; }
+.wavy.running .active { animation: wave-travel 1.2s linear infinite; }
+@keyframes wave-travel { to { transform: translateX(-24px); } }
+
+/* Expressive loading indicator (morphing shape) */
+.loader { width: 22px; height: 22px; display: inline-block; background: currentColor; flex: none;
+  animation: morph 2.4s var(--spring) infinite; }
+@keyframes morph {
+  0%   { border-radius: 50%; transform: rotate(0) scale(.9); }
+  25%  { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; transform: rotate(90deg) scale(1); }
+  50%  { border-radius: 22%; transform: rotate(180deg) scale(.85); }
+  75%  { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: rotate(270deg) scale(1); }
+  100% { border-radius: 50%; transform: rotate(360deg) scale(.9); }
+}
+
+/* ---------- Page strip ---------- */
+.pagestrip { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 12px; margin-bottom: 4px; scrollbar-width: thin; }
+.pchip {
+  flex: none; min-width: 52px; height: 52px; padding: 0 14px; border: 0; border-radius: var(--r-l); cursor: pointer;
+  background: var(--sc-high); color: var(--on-surface-variant); font-weight: 700; font-size: 15px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; position: relative;
+  transition: border-radius 400ms var(--spring-fast), background-color 200ms var(--effects), transform 300ms var(--spring-fast);
+}
+.pchip:hover { background: var(--sc-highest); }
+.pchip:active { transform: scale(.94); }
+.pchip:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.pchip.done { background: var(--secondary-container); color: var(--on-secondary-container); }
+.pchip.edited::after { content: ""; position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--tertiary); }
+.pchip[aria-current="true"] { background: var(--primary); color: var(--on-primary); border-radius: var(--r-full); }
+.pchip.pending { opacity: .55; cursor: default; }
+.pchip .loader { width: 16px; height: 16px; }
+
+/* ---------- Workspace ---------- */
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(280px, .8fr); gap: 16px; align-items: start; }
+.pane { background: var(--sc-low); border-radius: var(--r-xl); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.pane-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 16px 16px 8px 24px; flex-wrap: wrap; min-height: 64px; }
+.pane-body { padding: 8px 24px 24px; }
+.pane-body.scroll { max-height: calc(100vh - 300px); min-height: 360px; overflow-y: auto; }
+.scan-wrap { border-radius: var(--r-l); overflow: auto; background: var(--sc-highest); max-height: calc(100vh - 300px); min-height: 360px; }
+.scan-wrap img { display: block; width: 100%; height: auto; outline: 1px solid rgba(0,0,0,.08); outline-offset: -1px; }
+.scan-wrap.zoom img { width: 200%; max-width: none; }
+.portraits { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.portraits figure { margin: 0; width: 110px; background: var(--sc-high); border-radius: var(--r-m); padding: 6px; font-size: 11px; text-align: center; }
+.portraits img { width: 100%; height: 80px; object-fit: contain; border-radius: var(--r-s); }
+
+.textview { white-space: pre-wrap; font-family: var(--font-kn); font-size: 17px; line-height: 1.85; overflow-wrap: anywhere; }
+.textview .verse { display: block; margin: 10px 0; padding: 10px 16px; border-radius: var(--r-m); background: var(--sc-high); border-left: 4px solid var(--tertiary); }
+.diff-del { background: var(--del-bg); color: var(--del-fg); text-decoration: line-through; border-radius: 4px; padding: 0 2px; }
+.diff-ins { background: var(--ins-bg); color: var(--ins-fg); text-decoration: none; border-radius: 4px; padding: 0 2px; font-weight: 600; }
+.editor {
+  width: 100%; min-height: 260px; resize: vertical; border-radius: var(--r-l); border: 2px solid var(--primary);
+  background: var(--sc-lowest); padding: 16px; font-family: var(--font-kn); font-size: 17px; line-height: 1.85;
+}
+.editor:focus { outline: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 18%, transparent); }
+.edit-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px; position: sticky; bottom: -24px; padding: 12px 0 16px; background: var(--sc-low); z-index: 2; }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.badge { height: 24px; padding: 0 10px; border-radius: var(--r-full); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;
+  background: var(--sc-highest); color: var(--on-surface-variant); }
+.badge.tert { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+.badge.prim { background: var(--primary-container); color: var(--on-primary-container); }
+
+/* Spotlight */
+.search {
+  display: flex; align-items: center; gap: 4px; height: 56px; border-radius: var(--r-full); background: var(--sc-highest);
+  padding: 0 4px 0 16px; margin-bottom: 14px;
+}
+.search input { flex: 1; min-width: 0; border: 0; background: transparent; height: 100%; font-size: 16px; font-family: var(--font-kn); }
+.search input:focus { outline: none; }
+.search:focus-within { box-shadow: 0 0 0 2px var(--primary); }
+.word { background: var(--sc); border-radius: var(--r-l); padding: 12px 16px; margin-bottom: 8px; animation: enter 400ms var(--spring) both; }
+.word .w { font-family: var(--font-kn); font-size: 20px; font-weight: 700; color: var(--primary); line-height: 1.5; }
+.word .tr { font-size: 13px; color: var(--on-surface-variant); font-style: italic; margin-left: 6px; }
+.word .m { font-size: 13.5px; line-height: 1.5; margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.word .f { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--on-surface-variant); margin-top: 6px; }
+@keyframes enter { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+
+.empty { text-align: center; padding: 40px 16px; color: var(--on-surface-variant); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.empty .loader { width: 40px; height: 40px; color: var(--primary); }
+.empty svg.ic { width: 40px; height: 40px; opacity: .6; }
+
+/* ---------- Library ---------- */
+.credit { margin-top: 32px; font-size: 13px; color: var(--on-surface-variant); text-align: center; text-wrap: pretty; }
+.credit a { color: var(--primary); font-weight: 600; text-decoration: none; border-radius: var(--r-xs); }
+.credit a:hover { text-decoration: underline; }
+.credit a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.lib-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.lib-head h2 { font-family: var(--font-display); font-size: 32px; font-weight: 700; margin: 0; }
+.lib { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.book {
+  background: var(--sc-low); border-radius: var(--r-xl); padding: 20px 20px 16px; display: flex; flex-direction: column; gap: 10px;
+  transition: border-radius 450ms var(--spring), background-color 200ms var(--effects); animation: enter 450ms var(--spring) both;
+}
+.book:hover { border-radius: var(--r-xxl); background: var(--sc); }
+.book .bt { font-family: var(--font-kn); font-size: 21px; font-weight: 800; line-height: 1.45; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+.book .src { font-size: 13px; color: var(--on-surface-variant); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.book .stats { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.book .bar { height: 6px; border-radius: 3px; background: var(--sc-highest); overflow: hidden; }
+.book .bar i { display: block; height: 100%; background: var(--primary); border-radius: 3px; transition: width 600ms var(--spring); }
+.book .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+
+/* ---------- Snackbar ---------- */
+.snack {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, calc(100% + 48px)); z-index: 50; visibility: hidden;
+  background: var(--inverse-surface); color: var(--inverse-on-surface); border-radius: var(--r-s);
+  min-height: 48px; padding: 12px 16px; max-width: min(560px, calc(100vw - 32px)); box-shadow: var(--elev-3);
+  display: flex; align-items: center; gap: 12px; font-size: 14px;
+  transition: transform 400ms var(--spring-fast), visibility 0s linear 400ms;
+}
+.snack.show { transform: translate(-50%, 0); visibility: visible; transition: transform 400ms var(--spring-fast), visibility 0s; }
+.snack button { background: none; border: 0; color: var(--inverse-primary); font-weight: 700; cursor: pointer; padding: 6px 8px; border-radius: var(--r-s); }
+
+[hidden] { display: none !important; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1280px) {
+  .workspace { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .workspace .pane.spot { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr; }
+  .rail { position: fixed; bottom: 0; top: auto; left: 0; right: 0; height: 80px; flex-direction: row; justify-content: space-around;
+    padding: 12px 8px; z-index: 40; background: var(--sc); }
+  .rail .brandmark, .rail .rail-fab { display: none; }
+  main { padding: 16px 16px 112px; }
+  .setup, .workspace { grid-template-columns: 1fr; }
+  .hero { grid-template-columns: 1fr; }
+  .hero .actions { justify-content: flex-start; }
+  .form .row { grid-template-columns: 1fr; }
+  .topbar h1 .kn { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Inline icon sprite (Material Symbols Rounded paths) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="cookie-path" d="M50 2.5c4.6 0 7.5 4.6 11.8 5.8 4.4 1.2 9.3-1.3 13.1 1.2 3.8 2.5 3.6 8 6.6 11.1 3 3.1 8.4 3.2 10.4 7.3 2 4-1.2 8.6-.6 13 .6 4.4 4.9 7.8 4.6 12.3-.3 4.5-5 7.2-6.2 11.5-1.2 4.4 1.3 9.3-1.2 13.1-2.5 3.8-8 3.6-11.1 6.6-3.1 3-3.2 8.4-7.3 10.4-4 2-8.6-1.2-13-.6-4.4.6-7.8 4.9-12.3 4.6-4.5-.3-7.2-5-11.5-6.2-4.4-1.2-9.3 1.3-13.1-1.2-3.8-2.5-3.6-8-6.6-11.1-3-3.1-8.4-3.2-10.4-7.3-2-4 1.2-8.6.6-13C4.2 59.6-.1 56.2.2 51.7c.3-4.5 5-7.2 6.2-11.5 1.2-4.4-1.3-9.3 1.2-13.1 2.5-3.8 8-3.6 11.1-6.6 3.1-3 3.2-8.4 7.3-10.4 4-2 8.6 1.2 13 .6C43.4 10.1 45.4 2.5 50 2.5z"/>
+    <path id="flower-path" d="M50 0c9 0 13 10 20 13s18-2 23 5-2 16 0 24 12 11 7 19-15 4-21 10-3 17-11 20-13-7-18-7-12 9-19 5-3-15-9-21-17-4-20-12 7-12 7-19S1 22 7 15s15 0 22-4S41 0 50 0z"/>
+    <symbol id="i-add" viewBox="0 -960 960 960"><path d="M440-440H240q-17 0-28.5-11.5T200-480q0-17 11.5-28.5T240-520h200v-200q0-17 11.5-28.5T480-760q17 0 28.5 11.5T520-720v200h200q17 0 28.5 11.5T760-480q0 17-11.5 28.5T720-440H520v200q0 17-11.5 28.5T480-200q-17 0-28.5-11.5T440-240v-200Z"/></symbol>
+    <symbol id="i-book" viewBox="0 -960 960 960"><path d="M270-80q-45 0-77.5-30.5T160-186v-558q0-38 23.5-68t61.5-38l395-78v640l-379 76q-9 2-15 9.5t-6 16.5q0 11 9 18.5t21 7.5h450v-640h80v720H270Zm90-233 200-39v-478l-200 39v478Zm-80 16v-478l-15 3q-11 2-18 9.5t-7 18.5v457q5-2 10.5-3.5T261-293l19-4Zm-40-472v482-482Z"/></symbol>
+    <symbol id="i-library" viewBox="0 -960 960 960"><path d="M120-160v-640q0-33 23.5-56.5T200-880h40q33 0 56.5 23.5T320-800v640q0 33-23.5 56.5T240-80h-40q-33 0-56.5-23.5T120-160Zm280 0v-640q0-33 23.5-56.5T480-880h40q33 0 56.5 23.5T600-800v640q0 33-23.5 56.5T520-80h-40q-33 0-56.5-23.5T400-160Zm262 9-89-608q-5-33 14.5-59.5T640-850l40-6q33-5 59.5 14.5T771-789l89 608q5 33-14.5 59.5T793-89l-40 6q-33 5-59.5-14.5T662-151Z"/></symbol>
+    <symbol id="i-upload" viewBox="0 -960 960 960"><path d="M440-367v127q0 17 11.5 28.5T480-200q17 0 28.5-11.5T520-240v-127l36 36q6 6 13.5 9t15 2.5q7.5-.5 14.5-3.5t13-9q11-12 11.5-28T612-388L508-492q-6-6-13-8.5t-15-2.5q-8 0-15 2.5t-13 8.5L348-388q-12 12-11.5 28t12.5 28q12 11 28 11.5t28-11.5l35-35ZM240-80q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-880h287q16 0 30.5 6t25.5 17l194 194q11 11 17 25.5t6 30.5v447q0 33-23.5 56.5T720-80H240Zm280-560q0 17 11.5 28.5T560-600h160L520-800v160Z"/></symbol>
+    <symbol id="i-bolt" viewBox="0 -960 960 960"><path d="m422-232 207-248H469l29-227-185 267h139l-30 208Zm-62-128H236q-24 0-35.5-21.5T203-423l299-430q10-14 26-19.5t33 .5q17 6 25 21t6 32l-32 259h155q26 0 36.5 23t-6.5 43L416-102q-11 13-27 17t-31-3q-15-7-23.5-21.5T328-141l32-219Z"/></symbol>
+    <symbol id="i-download" viewBox="0 -960 960 960"><path d="M480-337q-8 0-15-2.5t-13-8.5L308-492q-12-12-11.5-28t11.5-28q12-12 28.5-12.5T365-549l75 75v-286q0-17 11.5-28.5T480-800q17 0 28.5 11.5T520-760v286l75-75q12-12 28.5-11.5T652-548q11 12 11.5 28T652-492L508-348q-6 6-13 8.5t-15 2.5ZM240-160q-33 0-56.5-23.5T160-240v-80q0-17 11.5-28.5T200-360q17 0 28.5 11.5T240-320v80h480v-80q0-17 11.5-28.5T760-360q17 0 28.5 11.5T800-320v80q0 33-23.5 56.5T720-160H240Z"/></symbol>
+    <symbol id="i-down" viewBox="0 -960 960 960"><path d="M480-361q-8 0-15-2.5t-13-8.5L268-556q-11-11-11-28t11-28q11-11 28-11t28 11l156 156 156-156q11-11 28-11t28 11q11 11 11 28t-11 28L508-372q-6 6-13 8.5t-15 2.5Z"/></symbol>
+    <symbol id="i-edit" viewBox="0 -960 960 960"><path d="M200-200h57l391-391-57-57-391 391v57Zm-40 80q-17 0-28.5-11.5T120-160v-97q0-16 6-30.5t17-25.5l505-504q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L313-143q-11 11-25.5 17t-30.5 6h-97Zm600-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></symbol>
+    <symbol id="i-check" viewBox="0 -960 960 960"><path d="m382-354 339-339q12-12 28-12t28 12q12 12 12 28.5T777-636L410-268q-12 12-28 12t-28-12L182-440q-12-12-11.5-28.5T183-497q12-12 28.5-12t28.5 12l142 143Z"/></symbol>
+    <symbol id="i-close" viewBox="0 -960 960 960"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></symbol>
+    <symbol id="i-undo" viewBox="0 -960 960 960"><path d="M320-200q-17 0-28.5-11.5T280-240q0-17 11.5-28.5T320-280h244q63 0 109.5-40T720-420q0-60-46.5-100T564-560H312l76 76q11 11 11 28t-11 28q-11 11-28 11t-28-11L188-572q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l144-144q11-11 28-11t28 11q11 11 11 28t-11 28l-76 76h252q97 0 166.5 63T800-420q0 94-69.5 157T564-200H320Z"/></symbol>
+    <symbol id="i-search" viewBox="0 -960 960 960"><path d="M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></symbol>
+    <symbol id="i-zoom" viewBox="0 -960 960 960"><path d="M340-540h-40q-17 0-28.5-11.5T260-580q0-17 11.5-28.5T300-620h40v-40q0-17 11.5-28.5T380-700q17 0 28.5 11.5T420-660v40h40q17 0 28.5 11.5T500-580q0 17-11.5 28.5T460-540h-40v40q0 17-11.5 28.5T380-460q-17 0-28.5-11.5T340-500v-40Zm40 220q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></symbol>
+    <symbol id="i-left" viewBox="0 -960 960 960"><path d="m432-480 156 156q11 11 11 28t-11 28q-11 11-28 11t-28-11L348-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l184-184q11-11 28-11t28 11q11 11 11 28t-11 28L432-480Z"/></symbol>
+    <symbol id="i-right" viewBox="0 -960 960 960"><path d="M504-480 348-636q-11-11-11-28t11-28q11-11 28-11t28 11l184 184q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13L404-268q-11 11-28 11t-28-11q-11-11-11-28t11-28l156-156Z"/></symbol>
+    <symbol id="i-doc" viewBox="0 -960 960 960"><path d="M360-240h240q17 0 28.5-11.5T640-280q0-17-11.5-28.5T600-320H360q-17 0-28.5 11.5T320-280q0 17 11.5 28.5T360-240Zm0-160h240q17 0 28.5-11.5T640-440q0-17-11.5-28.5T600-480H360q-17 0-28.5 11.5T320-440q0 17 11.5 28.5T360-400ZM240-80q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-880h287q16 0 30.5 6t25.5 17l194 194q11 11 17 25.5t6 30.5v447q0 33-23.5 56.5T720-80H240Zm280-560q0 17 11.5 28.5T560-600h160L520-800v160Z"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 -960 960 960"><path d="M480-80q-14 0-24.5-9T441-112q-11-43-30.5-81.5T358-262q-33-31-71.5-50.5T205-343q-14-4-23-14.5t-9-24.5q0-14 9-24.5t23-14.5q43-11 81.5-30.5T358-503q31-33 50.5-71.5T439-656q4-14 14.5-23t24.5-9q14 0 24.5 9t14.5 23q11 43 30.5 81.5T600-503q33 31 71.5 50.5T753-422q14 4 23 14.5t9 24.5q0 14-9 24.5T753-344q-43 11-81.5 30.5T600-262q-31 33-50.5 71.5T519-112q-4 14-14.5 23T480-80Z"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <nav class="rail" aria-label="Main">
+    <div class="brandmark" aria-hidden="true"><svg class="cookie" viewBox="0 0 100 100"><use href="#cookie-path"/></svg><span>ಪ</span></div>
+    <button class="rail-fab" id="fabNew" title="New book" aria-label="New book"><svg class="ic"><use href="#i-add"/></svg></button>
+    <button class="rail-item" data-view="revive" aria-current="page"><span class="pill"><svg class="ic"><use href="#i-book"/></svg></span>Revive</button>
+    <button class="rail-item" data-view="library"><span class="pill"><svg class="ic"><use href="#i-library"/></svg></span>Library</button>
+  </nav>
+
+  <main>
+    <header class="topbar">
+      <h1><span class="kn" lang="kn">ಪಂಪ</span><span class="en" lang="en">Pampa</span></h1>
+      <div class="spacer"></div>
+      <div class="chips" id="envChips" lang="en">
+        <span class="chip"><span class="dot"></span>Checking engines…</span>
+      </div>
+    </header>
+
+    <!-- ================= REVIVE VIEW ================= -->
+    <section id="view-revive" lang="en">
+
+      <!-- Setup: shown when no book is open -->
+      <div id="setup" class="setup">
+        <label class="drop" id="drop" tabindex="0" aria-label="Choose or drop a scanned PDF">
+          <div class="blob"><svg class="shape" viewBox="0 0 100 100"><use href="#flower-path"/></svg><svg class="ic"><use href="#i-upload"/></svg></div>
+          <h2 id="dropTitle">Drop a scanned book here</h2>
+          <div class="body-m" id="dropHint">PDF of an old Kannada book. Everything stays on this computer.</div>
+          <div class="file-name" id="fileName" hidden></div>
+          <span class="btn tonal" aria-hidden="true">Browse files</span>
+          <input type="file" id="pdfFile" accept="application/pdf,.pdf" />
+        </label>
+
+        <form class="card form" id="setupForm" autocomplete="off">
+          <div>
+            <h2 class="title-l">Book details</h2>
+            <div class="body-m">Used for the title page and the file name of your Word download.</div>
+          </div>
+          <div class="field"><input class="kn" id="bookTitle" name="book_title" placeholder=" " value="" lang="kn" /><label for="bookTitle">Title (ಗ್ರಂಥದ ಹೆಸರು)</label></div>
+          <div class="row">
+            <div class="field"><input class="kn" id="bookAuthor" name="book_author" placeholder=" " lang="kn" /><label for="bookAuthor">Author / editor</label></div>
+            <div class="field"><input id="pageRange" name="page_range" placeholder=" " /><label for="pageRange">Pages</label><div class="hint">Blank for all, or e.g. 1-10, 15</div></div>
+          </div>
+
+          <div class="opt"><span class="label-m">Text reader (OCR)</span>
+            <div class="seg" data-name="ocr_backend">
+              <button type="button" data-v="auto" aria-pressed="true">Auto</button>
+              <button type="button" data-v="bodhan" aria-pressed="false">IndicOCR</button>
+              <button type="button" data-v="tesseract" aria-pressed="false">Tesseract</button>
+            </div>
+          </div>
+          <div class="opt"><span class="label-m">Proofreader</span>
+            <div class="seg" data-name="proofread_backend">
+              <button type="button" data-v="auto" aria-pressed="true">Auto</button>
+              <button type="button" data-v="ollama" aria-pressed="false">Gemma</button>
+              <button type="button" data-v="rules" aria-pressed="false">Rules only</button>
+              <button type="button" data-v="off" aria-pressed="false">Off</button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="opt"><span class="label-m">Page size</span>
+              <div class="seg sm" data-name="trim_size">
+                <button type="button" data-v="crown_1_8" aria-pressed="true">⅛ Crown</button>
+                <button type="button" data-v="6x9" aria-pressed="false">6×9 in</button>
+                <button type="button" data-v="a5" aria-pressed="false">A5</button>
+              </div>
+            </div>
+            <div class="opt"><span class="label-m">Typeface</span>
+              <div class="seg sm" data-name="kannada_font">
+                <button type="button" data-v="Noto Serif Kannada" aria-pressed="true">Noto Serif</button>
+                <button type="button" data-v="Tiro Kannada" aria-pressed="false">Tiro</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn filled xl" id="startBtn"><svg class="ic"><use href="#i-bolt"/></svg>Revive book</button>
+            <button type="button" class="btn text" id="demoBtn">Try the sample scan</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Run: shown when a book is open -->
+      <div id="run" hidden>
+        <div class="hero">
+          <div style="min-width:0">
+            <span class="status-badge" id="runBadge">—</span>
+            <h2 class="booktitle" id="runTitle" lang="kn"></h2>
+            <div class="meta"><span id="runSource"></span><span id="runEngines"></span></div>
+          </div>
+          <div class="actions">
+            <div class="split" id="dlSplit">
+              <a class="btn filled lg" id="dlDocx" href="#" aria-disabled="true"><svg class="ic"><use href="#i-download"/></svg><span id="dlDocxLabel">Word .docx</span></a>
+              <button class="btn filled lg trail" id="dlMore" aria-haspopup="menu" aria-expanded="false" aria-label="More download formats"><svg class="ic"><use href="#i-down"/></svg></button>
+              <div class="menu" id="dlMenu" role="menu"></div>
+            </div>
+            <button class="btn tonal lg" id="btnNew"><svg class="ic"><use href="#i-add"/></svg>New book</button>
+          </div>
+          <div class="progress-row">
+            <span class="loader" id="runLoader" aria-hidden="true"></span>
+            <div class="status" id="runStatus" aria-live="polite"></div>
+            <div class="wavy" id="wavy"><svg id="wavySvg" aria-hidden="true"></svg></div>
+            <div class="count num" id="runCount">0<small> / 0</small></div>
+          </div>
+        </div>
+
+        <div class="pagestrip" id="pageStrip" role="tablist" aria-label="Pages"></div>
+
+        <div class="workspace">
+          <section class="pane" aria-label="Scanned page">
+            <div class="pane-head">
+              <h3 class="title-m">Scan <span class="muted num" id="scanPageLbl"></span></h3>
+              <div style="display:flex;gap:6px;align-items:center">
+                <div class="seg sm" id="scanSeg">
+                  <button type="button" data-v="clean" aria-pressed="true">Cleaned</button>
+                  <button type="button" data-v="raw" aria-pressed="false">Original</button>
+                </div>
+                <button class="icon-btn" id="zoomBtn" title="Zoom" aria-label="Zoom scan" aria-pressed="false"><svg class="ic"><use href="#i-zoom"/></svg></button>
+              </div>
+            </div>
+            <div class="pane-body">
+              <div class="scan-wrap" id="scanWrap"><div class="empty" id="scanEmpty"><span class="loader"></span><span>Waiting for the first page…</span></div></div>
+              <div class="portraits" id="portraits"></div>
+            </div>
+          </section>
+
+          <section class="pane" aria-label="Text">
+            <div class="pane-head">
+              <h3 class="title-m">Text</h3>
+              <div style="display:flex;gap:6px;align-items:center">
+                <div class="seg sm" id="textSeg">
+                  <button type="button" data-v="text" aria-pressed="true">Text</button>
+                  <button type="button" data-v="diff" aria-pressed="false">Changes</button>
+                </div>
+                <button class="icon-btn tonal" id="editBtn" title="Correct this page (E)" aria-label="Correct this page"><svg class="ic"><use href="#i-edit"/></svg></button>
+              </div>
+            </div>
+            <div class="pane-body scroll" id="textBody">
+              <div class="empty"><span class="loader"></span><span>The text appears here as each page is read.</span></div>
+            </div>
+          </section>
+
+          <section class="pane spot" aria-label="Rare words">
+            <div class="pane-head">
+              <h3 class="title-m" lang="kn">ಅಪರೂಪದ ಪದಗಳು</h3>
+              <span class="badge prim num" id="rareCount">0</span>
+            </div>
+            <div class="pane-body scroll">
+              <form class="search" id="dictForm" role="search">
+                <svg class="ic sm muted"><use href="#i-search"/></svg>
+                <input id="dictInput" placeholder="Search the dictionary…" lang="kn" aria-label="Search the dictionary" />
+                <button class="icon-btn" type="button" id="dictClear" aria-label="Clear search" hidden><svg class="ic sm"><use href="#i-close"/></svg></button>
+              </form>
+              <div id="spotList"><div class="empty"><svg class="ic"><use href="#i-sparkle"/></svg><span>Old and rare words found in the book show up here with their meanings.</span></div></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LIBRARY VIEW ================= -->
+    <section id="view-library" lang="en" hidden>
+      <div class="lib-head">
+        <h2>Library</h2>
+        <button class="btn tonal" id="libRefresh">Refresh</button>
+      </div>
+      <div class="lib" id="libGrid"></div>
+      <p class="credit">Pampa is inspired by <a href="https://x.com/ashokiiit/status/2127995930163249210" target="_blank" rel="noopener noreferrer">Pothana (<span lang="te">పోతన</span>)</a>, Ashok Viswanadha's local app for reviving old Telugu books.</p>
+    </section>
+  </main>
+</div>
+
+<div class="snack" id="snack" role="status" aria-live="polite"><span id="snackText"></span><button id="snackAct" hidden></button></div>
+
+<script>
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const icon = (id, cls = "ic") => `<svg class="${cls}"><use href="#${id}"/></svg>`;
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
+
+const ENGINE_NAMES = { bodhan: "IndicOCR", tesseract: "Tesseract", llama_cpp: "llama.cpp", demo: "Sample", none: "None", ollama: "Gemma", rules: "Rules", off: "Off" };
+const engineName = (s) => { const k = String(s || "").split(" ")[0]; return ENGINE_NAMES[k] || s || "—"; };
+
+/* ---------- State ---------- */
+const S = {
+  jobId: null, job: null, meta: {}, pages: new Map(), order: [], total: 0,
+  current: null, scanMode: "clean", textMode: "text", editing: false,
+  running: false, es: null, poll: null, rare: new Map(), stage: "", file: null,
+};
+
+/* ---------- Snackbar ---------- */
+let snackTimer;
+function snack(msg, actLabel, act) {
+  $("#snackText").textContent = msg;
+  const b = $("#snackAct");
+  if (actLabel) { b.hidden = false; b.textContent = actLabel; b.onclick = () => { act(); hideSnack(); }; } else b.hidden = true;
+  $("#snack").classList.add("show");
+  clearTimeout(snackTimer); snackTimer = setTimeout(hideSnack, actLabel ? 8000 : 4000);
+}
+function hideSnack() { $("#snack").classList.remove("show"); }
+
+/* ---------- Environment chips ---------- */
+async function loadStatus() {
+  try {
+    const d = await (await fetch("/api/status")).json();
+    const e = d.environment || {};
+    const ocr = d.ocr_backend, proof = d.proofread_backend;
+    const dict = (d.dictionary || {}).entries;
+    $("#envChips").innerHTML = [
+      `<span class="chip ${ocr === "bodhan" ? "ok" : ocr === "none" ? "" : "warn"}"><span class="dot"></span>Reader <b>${esc(engineName(ocr))}</b></span>`,
+      `<span class="chip ${proof === "ollama" ? "ok" : "warn"}"><span class="dot"></span>Proofreader <b>${esc(engineName(proof))}</b></span>`,
+      `<span class="chip ${e.cuda_available ? "ok" : ""}"><span class="dot"></span><b>${esc(e.gpu_name || "CPU")}</b></span>`,
+      `<span class="chip ok"><span class="dot"></span>Dictionary <b class="num">${dict ? Number(dict).toLocaleString("en-IN") : "—"}</b></span>`,
+    ].join("");
+  } catch { $("#envChips").innerHTML = `<span class="chip"><span class="dot"></span>Engines unavailable</span>`; }
+}
+
+/* ---------- Views ---------- */
+function showView(v) {
+  $$(".rail-item").forEach(b => b.setAttribute("aria-current", b.dataset.view === v ? "page" : "false"));
+  $("#view-revive").hidden = v !== "revive";
+  $("#view-library").hidden = v !== "library";
+  if (v === "library") loadLibrary();
+}
+$$(".rail-item").forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
+
+/* ---------- Segmented groups ---------- */
+function segValue(name) { const b = $(`.seg[data-name="${name}"] [aria-pressed="true"]`); return b ? b.dataset.v : ""; }
+function wireSeg(seg, onChange) {
+  seg.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b || !seg.contains(b)) return;
+    $$("button", seg).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    onChange && onChange(b.dataset.v);
+  });
+}
+$$(".seg[data-name]").forEach(s => wireSeg(s, (v) => store.set("pampa.opt." + s.dataset.name, v)));
+$$(".seg[data-name]").forEach(s => {
+  const saved = store.get("pampa.opt." + s.dataset.name);
+  if (saved) $$("button", s).forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v === saved)));
+});
+
+/* ---------- File pick / drop ---------- */
+const drop = $("#drop"), fileInput = $("#pdfFile");
+function setFile(f) {
+  if (!f) return;
+  if (!/\.pdf$/i.test(f.name) && f.type !== "application/pdf") { snack("Please choose a PDF file."); return; }
+  S.file = f;
+  $("#fileName").hidden = false; $("#fileName").textContent = f.name;
+  $("#dropTitle").textContent = "Ready to revive";
+  $("#dropHint").textContent = `${(f.size / 1048576).toFixed(1)} MB · click to choose another`;
+  if (!$("#bookTitle").value.trim()) $("#bookTitle").value = f.name.replace(/\.pdf$/i, "").replace(/[_-]+/g, " ");
+}
+fileInput.addEventListener("change", () => setFile(fileInput.files[0]));
+drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); } });
+["dragenter", "dragover"].forEach(t => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(t => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", (e) => setFile(e.dataTransfer.files[0]));
+
+/* ---------- Start jobs ---------- */
+$("#setupForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!S.file) { snack("Choose a scanned PDF first."); drop.focus(); return; }
+  const fd = new FormData();
+  fd.append("file", S.file);
+  fd.append("book_title", $("#bookTitle").value.trim() || "ಪುನರುಜ್ಜೀವಿತ ಕನ್ನಡ ಗ್ರಂಥ");
+  fd.append("book_author", $("#bookAuthor").value.trim());
+  fd.append("page_range", $("#pageRange").value.trim());
+  for (const n of ["ocr_backend", "proofread_backend", "trim_size", "kannada_font"]) fd.append(n, segValue(n));
+  const btn = $("#startBtn"); btn.disabled = true;
+  try {
+    const res = await fetch("/api/jobs/upload", { method: "POST", body: fd });
+    if (!res.ok) throw new Error(await res.text());
+    const { job_id } = await res.json();
+    startLive(job_id, { book_title: fd.get("book_title"), source_name: S.file.name });
+  } catch (err) { snack("Could not start: " + err.message); }
+  finally { btn.disabled = false; }
+});
+$("#demoBtn").addEventListener("click", async () => {
+  const fd = new FormData();
+  fd.append("trim_size", segValue("trim_size")); fd.append("kannada_font", segValue("kannada_font"));
+  const res = await fetch("/api/jobs/demo", { method: "POST", body: fd });
+  const { job_id } = await res.json();
+  startLive(job_id, { book_title: "ಪೞೆಗನ್ನಡ ಕಾವ್ಯ ಸಂಗ್ರಹ (೧೯೦೮)", source_name: "Sample scan (demo)" });
+});
+
+function resetRun() {
+  if (S.es) { S.es.close(); S.es = null; }
+  clearInterval(S.poll); S.poll = null;
+  Object.assign(S, { jobId: null, job: null, meta: {}, pages: new Map(), order: [], total: 0, current: null, editing: false, running: false, rare: new Map(), stage: "" });
+  $("#spotList").innerHTML = `<div class="empty">${icon("i-sparkle")}<span>Old and rare words found in the book show up here with their meanings.</span></div>`;
+  $("#rareCount").textContent = "0";
+}
+
+function openRunUI() {
+  $("#setup").hidden = true; $("#run").hidden = false; showView("revive");
+}
+function newBook() {
+  resetRun(); store.del("pampa.lastJob");
+  $("#setup").hidden = false; $("#run").hidden = true; showView("revive");
+  S.file = null; fileInput.value = ""; $("#fileName").hidden = true;
+  $("#dropTitle").textContent = "Drop a scanned book here";
+  $("#dropHint").textContent = "PDF of an old Kannada book. Everything stays on this computer.";
+  $("#bookTitle").value = ""; $("#bookAuthor").value = ""; $("#pageRange").value = "";
+}
+$("#btnNew").addEventListener("click", newBook);
+$("#fabNew").addEventListener("click", newBook);
+
+/* ---------- Live job (SSE) ---------- */
+function startLive(jobId, meta) {
+  resetRun();
+  S.jobId = jobId; S.meta = meta; S.running = true; S.stage = "Starting…";
+  store.set("pampa.lastJob", jobId);
+  openRunUI(); renderAll();
+  const es = new EventSource(`/api/jobs/${jobId}/stream`); S.es = es;
+  es.onmessage = (ev) => {
+    const m = JSON.parse(ev.data);
+    if (m.type === "job_start") {
+      S.total = m.total_pages; S.order = m.page_numbers || [];
+      S.meta.ocr_backend = m.ocr_backend; S.meta.proofread_backend = m.proofread_backend;
+      renderHero(); renderStrip();
+    } else if (m.type === "stage") {
+      S.stage = stageText(m); S.activePage = m.page; renderHero(); renderStrip();
+    } else if (m.type === "scan_ready") {
+      const p = S.pages.get(m.page) || { page: m.page };
+      Object.assign(p, { raw_url: m.raw_url, clean_url: m.clean_url, portraits: m.portraits, scanOnly: !p.cleaned_text });
+      S.pages.set(m.page, p);
+      if (S.current == null) S.current = m.page;
+      renderStrip(); if (S.current === m.page) renderPage();
+    } else if (m.type === "page_complete") {
+      const p = S.pages.get(m.page) || { page: m.page };
+      Object.assign(p, m, { scanOnly: false });
+      S.pages.set(m.page, p);
+      addRare(m.rare_words || []);
+      if (S.current == null) S.current = m.page;
+      renderStrip(); renderHero(); updateDownloads();
+      if (S.current === m.page && !S.editing) renderPage();
+    } else if (m.type === "job_complete") {
+      S.running = false; S.done = true; S.stage = `Took ${fmtSecs(m.elapsed_sec)} · ${m.glossary_count} rare words in the glossary`;
+      S.finals = { tex: m.downloads.tex, audit: m.downloads.audit, pdf: m.downloads.pdf };
+      renderHero(); renderStrip(); updateDownloads();
+      snack("Book finished. Your Word file is ready.", "Download", () => { location.href = `/api/jobs/${S.jobId}/export/docx`; });
+    } else if (m.type === "error") {
+      S.running = false; S.error = m.message; S.stage = "Stopped: " + m.message; renderHero(); renderStrip();
+      snack("Stopped: " + m.message);
+    } else if (m.type === "stream_end") { es.close(); }
+  };
+  es.onerror = () => { es.close(); if (S.running) { S.es = null; startPolling(); } };
+}
+function stageText(m) {
+  const n = `page ${m.page}`;
+  const map = { scan_cleanup: `Cleaning ${n}`, ocr: `Reading ${n} with ${engineName(S.meta.ocr_backend)}`, proofread: `Proofreading ${n}`, export: "Building the Word file and other formats" };
+  return map[m.stage] || m.message || "";
+}
+const fmtSecs = (s) => s >= 90 ? `${Math.round(s / 60)} min` : `${Math.round(s)} s`;
+
+/* ---------- Open an existing job (library / reload) ---------- */
+async function openJob(jobId, quiet) {
+  try {
+    const r = await fetch(`/api/jobs/${jobId}`);
+    if (!r.ok) throw new Error("not found");
+    const d = await r.json();
+    if (S.jobId !== jobId) resetRun();
+    S.jobId = jobId; S.job = d.job; S.meta = d.meta || {};
+    S.total = d.job.total_pages || d.pages.length; S.order = d.meta.page_numbers || d.pages.map(p => p.page);
+    for (const p of d.pages) { const old = S.pages.get(p.page) || {}; S.pages.set(p.page, Object.assign(old, p)); addRare(p.rare_words || [], true); }
+    S.finals = d.finals || {};
+    S.running = d.job.status === "running"; S.done = d.job.status === "done"; S.error = d.job.status === "error" ? (d.meta.error || "error") : null;
+    S.stage = S.running ? `Working… ${d.job.pages_done} of ${S.total} pages read` : S.done ? [d.meta.elapsed_sec ? `Took ${fmtSecs(d.meta.elapsed_sec)}` : "", d.meta.glossary_count != null ? `${d.meta.glossary_count} rare words in the glossary` : "", d.job.edited_pages ? `${d.job.edited_pages} page${d.job.edited_pages > 1 ? "s" : ""} corrected by you` : ""].filter(Boolean).join(" · ") : d.job.status === "stopped" ? "Stopped before the end. You can still download the pages that were read." : S.error ? "Stopped: " + S.error : "";
+    if (S.current == null || !S.pages.has(S.current)) S.current = d.pages.length ? d.pages[0].page : null;
+    store.set("pampa.lastJob", jobId);
+    openRunUI(); renderAll();
+    if (S.running && !S.es) startPolling(); else if (!S.running) { clearInterval(S.poll); S.poll = null; }
+  } catch (e) { if (!quiet) snack("Could not open that book."); else store.del("pampa.lastJob"); }
+}
+function startPolling() { clearInterval(S.poll); S.poll = setInterval(() => S.jobId && openJob(S.jobId, true), 4000); }
+
+/* ---------- Rendering ---------- */
+function renderAll() { renderHero(); renderStrip(); renderPage(); updateDownloads(); }
+
+function donePages() { return [...S.pages.values()].filter(p => p.cleaned_text != null && !p.scanOnly); }
+
+function renderHero() {
+  const done = donePages().length, total = S.total || done;
+  $("#runTitle").textContent = S.meta.book_title || "—";
+  $("#runSource").textContent = S.meta.source_name || "";
+  const eng = [S.meta.ocr_backend && `Reader: ${engineName(S.meta.ocr_backend)}`, S.meta.proofread_backend && `Proofreader: ${engineName(S.meta.proofread_backend)}`].filter(Boolean).join(" · ");
+  $("#runEngines").textContent = eng;
+  const st = S.running ? "running" : S.done ? "done" : S.error ? "error" : (S.job && S.job.status === "stopped") ? "stopped" : "";
+  const badge = $("#runBadge");
+  badge.className = "status-badge " + st;
+  badge.textContent = { running: "Working", done: "Finished", error: "Error", stopped: "Stopped" }[st] || "Open";
+  $("#runStatus").textContent = S.stage || "";
+  $("#runLoader").hidden = !S.running;
+  $("#runCount").innerHTML = `${done}<small> / ${total}</small>`;
+  drawWave(total ? done / total : 0, S.running);
+}
+
+function drawWave(frac, running) {
+  const box = $("#wavy"), svg = $("#wavySvg");
+  const W = Math.max(120, box.clientWidth), H = 20, mid = H / 2, amp = running ? 3 : 0, wl = 24;
+  const x1 = Math.max(0, Math.min(W, W * frac));
+  let d = `M 0 ${mid}`;
+  for (let x = 0; x <= x1 + wl; x += 2) d += ` L ${x.toFixed(1)} ${(mid + amp * Math.sin((x / wl) * Math.PI * 2)).toFixed(2)}`;
+  const gap = frac > 0 && frac < 1 ? 8 : 0;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = `
+    <defs><clipPath id="wclip"><rect x="0" y="0" width="${x1}" height="${H}"/></clipPath></defs>
+    ${x1 + gap < W ? `<line class="track" x1="${Math.min(W, x1 + gap)}" y1="${mid}" x2="${W - 2}" y2="${mid}"/>` : ""}
+    ${x1 > 0 ? `<g clip-path="url(#wclip)"><path class="active" d="${d}"/></g>` : ""}`;
+  box.classList.toggle("running", !!running);
+}
+window.addEventListener("resize", () => { if (!$("#run").hidden) renderHero(); });
+
+function renderStrip() {
+  const strip = $("#pageStrip");
+  const nums = S.order.length ? S.order : [...S.pages.keys()].sort((a, b) => a - b);
+  strip.innerHTML = nums.map(n => {
+    const p = S.pages.get(n);
+    const done = p && p.cleaned_text != null && !p.scanOnly;
+    const working = S.running && S.activePage === n && !done;
+    const cls = ["pchip", done ? "done" : (p ? "" : "pending"), p && p.edited ? "edited" : ""].join(" ");
+    return `<button class="${cls}" role="tab" data-p="${n}" aria-current="${S.current === n}" ${p ? "" : "disabled"} title="Page ${n}${p && p.edited ? " (corrected)" : ""}">${working ? '<span class="loader"></span>' : ""}<span class="num">${n}</span></button>`;
+  }).join("");
+  const cur = $(`.pchip[aria-current="true"]`, strip);
+  if (cur) cur.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+$("#pageStrip").addEventListener("click", (e) => {
+  const b = e.target.closest(".pchip"); if (!b || b.disabled) return;
+  goPage(Number(b.dataset.p));
+});
+function goPage(n) {
+  if (S.editing && !confirmLeaveEdit()) return;
+  S.current = n; S.editing = false; renderStrip(); renderPage();
+}
+function step(delta) {
+  const nums = [...S.pages.keys()].sort((a, b) => a - b);
+  const i = nums.indexOf(S.current);
+  if (i < 0) return;
+  const next = nums[i + delta]; if (next != null) goPage(next);
+}
+
+function formatText(t) {
+  return esc(t).replace(/\[VERSE\]\n?([\s\S]*?)\n?\[\/VERSE\]/g, (_, v) => `<span class="verse">${v}</span>`);
+}
+
+function renderPage() {
+  const p = S.pages.get(S.current);
+  $("#scanPageLbl").textContent = p ? `· page ${p.page}` : "";
+  // Scan
+  const wrap = $("#scanWrap");
+  const url = p && (S.scanMode === "clean" ? p.clean_url : p.raw_url);
+  if (url) {
+    const img = $("img", wrap);
+    if (!img || img.dataset.src !== url) wrap.innerHTML = `<img src="${esc(url)}" data-src="${esc(url)}" alt="Scan of page ${p.page}" loading="lazy">`;
+  } else wrap.innerHTML = `<div class="empty"><span class="loader"></span><span>Waiting for the first page…</span></div>`;
+  $("#portraits").innerHTML = (p && p.portraits || []).map(pt => `<figure><img src="${esc(pt.url)}" alt=""><figcaption lang="kn">${esc(pt.caption)}</figcaption></figure>`).join("");
+
+  // Text
+  const body = $("#textBody");
+  $("#editBtn").disabled = !(p && p.cleaned_text != null && !p.scanOnly);
+  if (!p || p.cleaned_text == null || p.scanOnly) {
+    body.innerHTML = `<div class="empty"><span class="loader"></span><span>${p ? `Reading page ${p.page}…` : "The text appears here as each page is read."}</span></div>`;
+    return;
+  }
+  if (S.editing) { if (!$("#editor")) renderEditor(p); return; }
+  const badges = [
+    p.ocr_backend && `<span class="badge">${esc(engineName(p.ocr_backend))}</span>`,
+    `<span class="badge num">${p.edit_count || 0} proofreader changes</span>`,
+    (p.archaic_chars || []).length ? `<span class="badge tert" lang="kn">ಹಳಗನ್ನಡ ${esc(p.archaic_chars.join(" "))}</span>` : "",
+    p.edited ? `<span class="badge prim">${icon("i-check", "ic sm")}Corrected by you</span>` : "",
+  ].filter(Boolean).join("");
+  let content;
+  if (S.textMode === "diff") {
+    content = p.edited
+      ? `<div class="body-m" style="margin-bottom:10px">Showing the proofreader's changes to the machine reading. Your own corrections are in the Text view.</div><div class="textview" lang="kn">${p.diff_html || formatText(p.raw_text || "")}</div>`
+      : `<div class="textview" lang="kn">${p.diff_html || formatText(p.raw_text || "")}</div>`;
+  } else content = `<div class="textview" lang="kn">${formatText(p.cleaned_text)}</div>`;
+  body.innerHTML = `<div class="badges">${badges}</div>${content}`;
+}
+
+/* ---------- Editing ---------- */
+function renderEditor(p) {
+  const body = $("#textBody");
+  body.innerHTML = `
+    <div class="badges"><span class="badge prim">${icon("i-edit", "ic sm")}Correcting page ${p.page}</span><span class="badge">Ctrl+S saves · Esc cancels</span></div>
+    <textarea class="editor" id="editor" lang="kn" spellcheck="false" aria-label="Text of page ${p.page}"></textarea>
+    <div class="edit-bar">
+      <button class="btn filled" id="saveEdit">${icon("i-check")}Save</button>
+      <button class="btn outlined" id="cancelEdit">Cancel</button>
+      ${p.edited ? `<button class="btn text" id="revertEdit">${icon("i-undo")}Back to machine text</button>` : ""}
+      <span style="flex:1"></span>
+      <button class="icon-btn" id="prevPage" aria-label="Previous page">${icon("i-left")}</button>
+      <button class="icon-btn" id="nextPage" aria-label="Next page">${icon("i-right")}</button>
+    </div>`;
+  const ta = $("#editor");
+  ta.value = p.cleaned_text;
+  ta.style.height = Math.max(260, Math.min(window.innerHeight - 520, ta.scrollHeight + 8)) + "px";
+  ta.focus();
+  $("#saveEdit").onclick = () => saveEdit(false);
+  $("#cancelEdit").onclick = () => { S.editing = false; renderPage(); };
+  if ($("#revertEdit")) $("#revertEdit").onclick = revertEdit;
+  $("#prevPage").onclick = () => saveEdit(true).then(ok => ok && step(-1));
+  $("#nextPage").onclick = () => saveEdit(true).then(ok => ok && step(1));
+}
+function confirmLeaveEdit() {
+  const ta = $("#editor"); const p = S.pages.get(S.current);
+  if (ta && p && ta.value !== p.cleaned_text) return confirm("You have unsaved corrections on this page. Leave without saving?");
+  return true;
+}
+async function saveEdit(keepEditing) {
+  const ta = $("#editor"); const p = S.pages.get(S.current);
+  if (!ta || !p) return false;
+  if (ta.value === p.cleaned_text) { if (!keepEditing) { S.editing = false; renderPage(); } return true; }
+  try {
+    const r = await fetch(`/api/jobs/${S.jobId}/pages/${p.page}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: ta.value }) });
+    if (!r.ok) throw new Error((await r.json()).detail || r.statusText);
+    const d = await r.json();
+    if (!p.machine_text) p.machine_text = p.cleaned_text;
+    p.cleaned_text = ta.value; p.edited = d.edited;
+    if (!keepEditing) S.editing = false;
+    renderStrip(); if (!keepEditing) renderPage();
+    snack(`Page ${p.page} saved. It will be in your Word download.`);
+    return true;
+  } catch (e) { snack("Could not save: " + e.message); return false; }
+}
+async function revertEdit() {
+  const p = S.pages.get(S.current);
+  if (!confirm("Discard your corrections on this page and go back to the machine text?")) return;
+  const r = await fetch(`/api/jobs/${S.jobId}/pages/${p.page}/revert`, { method: "POST" });
+  if (r.ok) { const d = await r.json(); p.cleaned_text = d.text; p.edited = false; S.editing = false; renderStrip(); renderPage(); snack("Back to the machine text."); }
+}
+$("#editBtn").addEventListener("click", () => { const p = S.pages.get(S.current); if (!p || p.scanOnly) return; S.editing = !S.editing; if (S.editing) setSeg($("#textSeg"), "text"), S.textMode = "text"; renderPage(); });
+
+/* ---------- Toggles ---------- */
+function setSeg(seg, v) { $$("button", seg).forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v === v))); }
+wireSeg($("#scanSeg"), (v) => { S.scanMode = v; renderPage(); });
+wireSeg($("#textSeg"), (v) => { if (S.editing && !confirmLeaveEdit()) { setSeg($("#textSeg"), "text"); return; } S.editing = false; S.textMode = v; renderPage(); });
+$("#zoomBtn").addEventListener("click", (e) => {
+  const on = $("#scanWrap").classList.toggle("zoom"); e.currentTarget.setAttribute("aria-pressed", String(on));
+});
+
+/* ---------- Downloads ---------- */
+function updateDownloads() {
+  const n = donePages().length, total = S.total || n;
+  const a = $("#dlDocx");
+  const ok = !!S.jobId && n > 0;
+  a.setAttribute("aria-disabled", String(!ok));
+  a.href = ok ? `/api/jobs/${S.jobId}/export/docx` : "#";
+  $("#dlDocxLabel").textContent = !ok ? "Word .docx" : (S.done || n === total) ? "Download Word" : `Word · ${n} of ${total} pages`;
+  $("#dlMore").disabled = !ok;
+  const f = S.finals || {};
+  const item = (href, label, sub, iconId = "i-doc") => href
+    ? `<a role="menuitem" href="${esc(href)}" download>${icon(iconId)}${label}<span class="sub">${sub}</span></a>`
+    : `<a role="menuitem" aria-disabled="true">${icon(iconId)}${label}<span class="sub">${sub}</span></a>`;
+  $("#dlMenu").innerHTML = [
+    item(ok && `/api/jobs/${S.jobId}/export/docx`, "Word document", ".docx"),
+    item(ok && `/api/jobs/${S.jobId}/export/md`, "Markdown", ".md"),
+    item(ok && `/api/jobs/${S.jobId}/export/txt`, "Plain text", ".txt"),
+    "<hr>",
+    item(f.pdf, "Print PDF", f.pdf ? ".pdf" : "needs MiKTeX"),
+    item(f.tex, "LaTeX source", f.tex ? ".tex" : "after finishing"),
+    item(f.audit, "Proofreader change log", f.audit ? ".json" : "after finishing"),
+  ].join("");
+}
+$("#dlDocx").addEventListener("click", (e) => { if (e.currentTarget.getAttribute("aria-disabled") === "true") { e.preventDefault(); return; } snack("Preparing your Word file…"); });
+$("#dlMore").addEventListener("click", (e) => { e.stopPropagation(); toggleMenu(); });
+function toggleMenu(force) {
+  const m = $("#dlMenu"), b = $("#dlMore");
+  const open = force ?? !m.classList.contains("open");
+  m.classList.toggle("open", open); b.setAttribute("aria-expanded", String(open));
+  if (open) { const first = $("a:not([aria-disabled='true'])", m); first && first.focus(); }
+}
+document.addEventListener("click", (e) => { if (!e.target.closest("#dlSplit")) toggleMenu(false); });
+
+/* ---------- Rare words + dictionary ---------- */
+function wordCard(w, foot) {
+  return `<div class="word"><div><span class="w" lang="kn">${esc(w.headword)}</span><span class="tr">${esc(w.transliteration || "")}</span></div>
+    <div class="m">${esc(w.meaning)}</div>
+    <div class="f"><span>${w.is_archaic ? '<span class="badge tert" lang="kn">ಹಳಗನ್ನಡ</span> ' : ""}${esc(w.source || "")}</span><span class="num">${esc(foot || "")}</span></div></div>`;
+}
+function addRare(words, silent) {
+  let added = false;
+  for (const w of words) {
+    if (!w.headword || S.rare.has(w.headword)) continue;
+    S.rare.set(w.headword, w); added = true;
+  }
+  $("#rareCount").textContent = S.rare.size;
+  if (added && !$("#dictInput").value.trim()) renderRare();
+}
+function renderRare() {
+  const list = [...S.rare.values()].reverse();
+  $("#spotList").innerHTML = list.length ? list.map(w => wordCard(w, `page ${w.page}`)).join("")
+    : `<div class="empty">${icon("i-sparkle")}<span>Old and rare words found in the book show up here with their meanings.</span></div>`;
+}
+let dictTimer;
+$("#dictInput").addEventListener("input", () => {
+  const q = $("#dictInput").value.trim(); $("#dictClear").hidden = !q;
+  clearTimeout(dictTimer);
+  if (!q) { renderRare(); return; }
+  dictTimer = setTimeout(() => searchDict(q), 250);
+});
+$("#dictForm").addEventListener("submit", (e) => { e.preventDefault(); const q = $("#dictInput").value.trim(); if (q) searchDict(q); });
+$("#dictClear").addEventListener("click", () => { $("#dictInput").value = ""; $("#dictClear").hidden = true; renderRare(); $("#dictInput").focus(); });
+async function searchDict(q) {
+  try {
+    const d = await (await fetch(`/api/dictionary/search?q=${encodeURIComponent(q)}`)).json();
+    if ($("#dictInput").value.trim() !== q) return;
+    $("#spotList").innerHTML = d.results.length ? d.results.map(w => wordCard(w, w.pos || "")).join("")
+      : `<div class="empty">${icon("i-search")}<span>No dictionary entry for “${esc(q)}”.</span></div>`;
+  } catch { snack("Dictionary search failed."); }
+}
+
+/* ---------- Library ---------- */
+async function loadLibrary() {
+  const grid = $("#libGrid");
+  grid.innerHTML = `<div class="empty"><span class="loader"></span><span>Loading your books…</span></div>`;
+  try {
+    const { jobs } = await (await fetch("/api/jobs")).json();
+    if (!jobs.length) { grid.innerHTML = `<div class="empty">${icon("i-library")}<span>No books yet. Revive your first scan and it will appear here.</span></div>`; return; }
+    grid.innerHTML = jobs.map((j, i) => {
+      const pct = j.total_pages ? Math.round(100 * j.pages_done / j.total_pages) : 0;
+      const st = { running: "Working", done: "Finished", stopped: "Stopped", error: "Error", queued: "Queued" }[j.status] || j.status;
+      const date = j.created ? new Date(j.created).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "";
+      return `<article class="book" style="animation-delay:${Math.min(i, 12) * 30}ms">
+        <div class="stats"><span class="status-badge ${esc(j.status)}">${esc(st)}</span>${j.edited_pages ? `<span class="badge prim">${j.edited_pages} corrected</span>` : ""}<span class="badge">${esc(engineName(j.ocr_backend))}</span></div>
+        <h3 class="bt" lang="kn">${esc(j.title)}</h3>
+        <div class="src" title="${esc(j.source_name)}">${esc(j.source_name)} · ${esc(date)}</div>
+        <div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
+        <div class="label-m num">${j.pages_done} of ${j.total_pages} pages read</div>
+        <div class="acts">
+          ${j.pages_done ? `<button class="btn tonal sm" data-open="${esc(j.job_id)}">Open</button>` : `<span class="body-m">Made before the update${j.has_final ? "" : ", no pages saved"}</span>`}
+          ${j.pages_done ? `<a class="btn filled sm" href="/api/jobs/${esc(j.job_id)}/export/docx">${icon("i-download", "ic sm")}Word</a>
+          <a class="btn text sm" href="/api/jobs/${esc(j.job_id)}/export/txt">.txt</a>
+          <a class="btn text sm" href="/api/jobs/${esc(j.job_id)}/export/md">.md</a>` : j.has_final ? `<a class="btn filled sm" href="/api/jobs/${esc(j.job_id)}/files/exports/pampa_revived_book.docx">${icon("i-download", "ic sm")}Word</a>` : ""}
+        </div></article>`;
+    }).join("");
+  } catch { grid.innerHTML = `<div class="empty">${icon("i-close")}<span>Could not load the library. Is Pampa still running?</span></div>`; }
+}
+$("#libGrid").addEventListener("click", (e) => { const b = e.target.closest("[data-open]"); if (b) openJob(b.dataset.open); });
+$("#libRefresh").addEventListener("click", loadLibrary);
+
+/* ---------- Keyboard ---------- */
+document.addEventListener("keydown", (e) => {
+  const inField = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+  if (S.editing && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); saveEdit(false); return; }
+  if (S.editing && e.key === "Escape") { if (confirmLeaveEdit()) { S.editing = false; renderPage(); } return; }
+  if (e.key === "Escape") toggleMenu(false);
+  if (inField || $("#run").hidden || !$("#view-library").hidden) return;
+  if (e.key === "ArrowRight" || e.key === "PageDown") { step(1); }
+  else if (e.key === "ArrowLeft" || e.key === "PageUp") { step(-1); }
+  else if (e.key.toLowerCase() === "e") { $("#editBtn").click(); e.preventDefault(); }
+});
+window.addEventListener("beforeunload", (e) => { const ta = $("#editor"); const p = S.pages.get(S.current); if (S.editing && ta && p && ta.value !== p.cleaned_text) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------- Boot ---------- */
+loadStatus();
+const last = store.get("pampa.lastJob");
+if (last) openJob(last, true);
+</script>
+</body>
+</html>
