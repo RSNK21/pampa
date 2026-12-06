@@ -70,6 +70,14 @@ The print-ready PDF needs MiKTeX (`winget install MiKTeX.MiKTeX`). Without it yo
 - The page says IndicOCR is not found: check that `models\indic-ocr\indic_ocr.py` exists, or run `get_indic_ocr.bat` again.
 - Everything is slow: the first page loads the models into memory. Later pages are faster.
 
+## Contributors
+
+- [RSNK21](https://github.com/RSNK21)
+- [Tejas H Badala (indragopa)](https://github.com/indragopa)
+
 ## Credits and licences
+
+Pampa's own code is released under the MIT License (see `LICENSE`).
+
 
 Pampa stands on other people's work, starting with Ashok Viswanadha's Pothana, which inspired it. See `THIRD_PARTY_NOTICES.md` for the details, including the conditions of the IndicOCR licence, which does not allow hosting it as a service for others without written permission from Bodhan AI.
